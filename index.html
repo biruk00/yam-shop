@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Yam Trading - ያም ትሬዲንግ</title>
+  <!-- Google Fonts for World-Class Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app-container">
+    <!-- Hero Banner -->
+    <header class="hero-header">
+      <div class="hero-banner-container">
+        <!-- We load local assets. Fallback to placeholder/color is styled in CSS -->
+        <img src="assets/banner.png" alt="Yam Trading Banner" class="hero-banner" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600'">
+      </div>
+      <div class="hero-content">
+        <div class="logo-wrapper">
+          <img src="assets/logo.png" alt="Yam Trading Logo" class="app-logo" onerror="this.style.display='none'">
+        </div>
+        <h1 class="brand-title">ያም ትሬዲንግ</h1>
+        <p class="brand-tagline">ጥራት • ቅልጥፍና • እምነት</p>
+      </div>
+    </header>
+
+    <!-- Promo Highlights -->
+    <section class="promo-bar">
+      <div class="promo-item">
+        <span class="promo-icon">🚚</span>
+        <span class="promo-text">ቢሮ ድረስ እናመጣለን</span>
+      </div>
+      <div class="promo-item">
+        <span class="promo-icon">💳</span>
+        <span class="promo-text">የብድር አማራጭ</span>
+      </div>
+      <div class="promo-item">
+        <span class="promo-icon">🆓</span>
+        <span class="promo-text">ከ 4000 ብር በላይ ነጻ ትራንስፖርት</span>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+      <!-- Search & Filters -->
+      <div class="filter-sticky-wrapper">
+        <div class="search-container">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="ምርት ይፈልጉ... (Search products)">
+        </div>
+
+        <nav class="category-tabs" id="category-tabs">
+          <button class="tab-btn active" data-category="all">အားလုံး (All)</button>
+          <button class="tab-btn" data-category="spices_and_grains">ቅመማ ቅመም (Spices)</button>
+          <button class="tab-btn" data-category="groceries">ሸቀጣሸቀጥ (Groceries)</button>
+        </nav>
+      </div>
+
+      <!-- Products Grid -->
+      <section class="products-section">
+        <div class="loading-spinner" id="loading-spinner">
+          <div class="spinner"></div>
+          <p>የዋጋ ዝርዝር በመጫን ላይ... (Loading prices)</p>
+        </div>
+        <div class="products-grid" id="products-grid" style="display: none;">
+          <!-- JS will inject product cards here -->
+        </div>
+        <div class="no-results" id="no-results" style="display: none;">
+          <p>ምንም የተገኘ ምርት የለም (No products found)</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action Bar / Floating Cart Button -->
+    <div class="floating-cart-bar" id="floating-cart-bar" style="display: none;">
+      <div class="cart-summary-info">
+        <span class="cart-count-badge" id="cart-count-badge">0</span>
+        <span class="cart-total-text" id="cart-total-preview">0.00 ብር</span>
+      </div>
+      <button class="checkout-btn" id="open-cart-btn">
+        🛒 ሱቅ ይክፈቱ (Open Cart)
+      </button>
+    </div>
+
+    <!-- Slide-up Cart Drawer Modal -->
+    <div class="drawer-overlay" id="cart-drawer-overlay">
+      <div class="cart-drawer">
+        <div class="drawer-header">
+          <h2>የእርስዎ ዝርዝር (Shopping Cart)</h2>
+          <button class="close-drawer-btn" id="close-cart-btn">✕</button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Shipping Goal Indicator -->
+          <div class="delivery-progress-container">
+            <div class="progress-labels">
+              <span id="delivery-status-text">ለነጻ ማጓጓዣ 4,000 ብር ይግዙ</span>
+              <span id="delivery-progress-percent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-bar" id="delivery-progress-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Selected Items List -->
+          <div class="cart-items-list" id="cart-items-list">
+            <!-- Dynamic elements will be inserted here -->
+          </div>
+
+          <!-- Contact Form for Checkout -->
+          <div class="checkout-form">
+            <h3>የማድረሻ መረጃ (Delivery Details)</h3>
+            <div class="form-group">
+              <label for="customer-name">ሙሉ ስም (Full Name)</label>
+              <input type="text" id="customer-name" placeholder="ለምሳሌ፡ አበበ ከበደ" required>
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">ስልክ ቁጥር (Phone Number)</label>
+              <input type="tel" id="customer-phone" placeholder="ለምሳሌ፡ 0911223344" required>
+            </div>
+            <div class="form-group">
+              <label for="customer-office">የቢሮ አድራሻ (Office/Delivery Location)</label>
+              <input type="text" id="customer-office" placeholder="ለምሳሌ፡ ሜክሲኮ፣ ቢሮ 402" required>
+            </div>
+            <div class="form-group-checkbox">
+              <input type="checkbox" id="customer-credit">
+              <label for="customer-credit">በብድር ለመክፈል እፈልጋለሁ (Request Credit-based basis)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>የእቃዎቹ ዋጋ (Subtotal):</span>
+              <span id="cart-subtotal">0.00 ብር</span>
+            </div>
+            <div class="price-row">
+              <span>የማጓጓዣ ዋጋ (Delivery):</span>
+              <span id="cart-delivery-cost">0.00 ብር</span>
+            </div>
+            <div class="price-row total-row">
+              <span>ጠቅላላ ድምር (Total):</span>
+              <span id="cart-total-final">0.00 ብር</span>
+            </div>
+          </div>
+          <button class="confirm-order-btn" id="submit-order-btn">
+            📝 ትዕዛዝ ላክ (Submit Order to Telegram)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Application -->
+  <script src="app.js"></script>
+</body>
+</html>
